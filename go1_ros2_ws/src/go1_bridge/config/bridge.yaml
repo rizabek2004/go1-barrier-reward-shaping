@@ -1,0 +1,19 @@
+# go1_bridge parameters (go1_bridge_node). Override on the command line, e.g. allow_motion:=true via the launch file.
+go1_bridge:
+  ros__parameters:
+    robot_ip: "192.168.123.10"   # Go1 motion controller (low level)
+    robot_port: 8007
+    local_port: 8090
+    loop_rate_hz: 500.0
+    publish_every_n: 1           # /go1/low_state at 500 Hz
+    realtime_priority: true      # SCHED_FIFO if permitted (needs CAP_SYS_NICE); falls back with a warning
+    allow_motion: false          # false = listen only (zero torque); set true only with the robot hung up or ready
+    cmd_timeout: 0.1             # s without /go1/low_cmd -> e-stop (the policy node sends at 50 Hz)
+    state_timeout: 0.05          # s without a robot packet -> e-stop
+    damping_kd: 2.0              # e-stop damping (N m s / rad), kp = 0
+    max_kp: 40.0
+    max_kd: 5.0
+    max_tau: 0.0                 # feed-forward torque limit; the policies use none
+    max_tilt: 1.0                # rad, roll or pitch while stiff -> e-stop
+    estop_buttons: 544           # remote bits: L2 (32) | B (512)
+    power_protect_level: 9       # unitree Safety::PowerProtect factor 1..10 (walk-these-ways uses 9)

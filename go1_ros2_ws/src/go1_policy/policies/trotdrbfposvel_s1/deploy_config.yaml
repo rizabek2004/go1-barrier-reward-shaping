@@ -1,0 +1,163 @@
+policy_input_dim: 255
+policy_output_dim: 12
+control_hz: 50
+joint_names_isaaclab_order:
+- FL_hip_joint
+- FR_hip_joint
+- RL_hip_joint
+- RR_hip_joint
+- FL_thigh_joint
+- FR_thigh_joint
+- RL_thigh_joint
+- RR_thigh_joint
+- FL_calf_joint
+- FR_calf_joint
+- RL_calf_joint
+- RR_calf_joint
+sdk_order:
+- FR_hip_joint
+- FR_thigh_joint
+- FR_calf_joint
+- FL_hip_joint
+- FL_thigh_joint
+- FL_calf_joint
+- RR_hip_joint
+- RR_thigh_joint
+- RR_calf_joint
+- RL_hip_joint
+- RL_thigh_joint
+- RL_calf_joint
+isaaclab_to_sdk:
+- 1
+- 5
+- 9
+- 0
+- 4
+- 8
+- 3
+- 7
+- 11
+- 2
+- 6
+- 10
+sdk_to_isaaclab:
+- 3
+- 0
+- 9
+- 6
+- 4
+- 1
+- 10
+- 7
+- 5
+- 2
+- 11
+- 8
+index_map_usage: 'gathers: q_sdk = q_isaaclab[isaaclab_to_sdk]; q_isaaclab = q_sdk[sdk_to_isaaclab]'
+observation_scaling: 'none: every term is fed raw (no scale, no clip); noise is training-only'
+default_joint_pos_isaaclab_order:
+- 0.10000000149011612
+- -0.10000000149011612
+- 0.10000000149011612
+- -0.10000000149011612
+- 0.800000011920929
+- 0.800000011920929
+- 1.0
+- 1.0
+- -1.5
+- -1.5
+- -1.5
+- -1.5
+action:
+  formula: q_target = default_joint_pos + action_scale * clip(action, -clip, clip)
+  action_scale: 0.25
+  clip: 10.0
+latency: trained with a fixed 30 ms lag on the joint targets (walk-these-ways)
+pd_gains_hardware:
+  kp: 20.0
+  kd: 0.5
+  note: gains the Go1 actuator net was fitted with (walk-these-ways)
+observation:
+  history_length: 5
+  history_order: 'per term: oldest frame first, newest last; terms concatenated in
+    the order below'
+  terms:
+  - term: base_ang_vel
+    start: 0
+    size: 15
+    per_frame: 3
+  - term: projected_gravity
+    start: 15
+    size: 15
+    per_frame: 3
+  - term: velocity_commands
+    start: 30
+    size: 15
+    per_frame: 3
+  - term: pitch_command
+    start: 45
+    size: 5
+    per_frame: 1
+  - term: height_command
+    start: 50
+    size: 5
+    per_frame: 1
+  - term: joint_pos
+    start: 55
+    size: 60
+    per_frame: 12
+  - term: joint_vel
+    start: 115
+    size: 60
+    per_frame: 12
+  - term: actions
+    start: 175
+    size: 60
+    per_frame: 12
+  - term: clock
+    start: 235
+    size: 20
+    per_frame: 4
+  joint_pos: q - default_joint_pos (isaaclab order)
+  joint_vel: qdot (isaaclab order)
+  base_ang_vel: IMU gyro, base frame, rad/s
+  projected_gravity: gravity unit vector in base frame
+  actions: previous raw policy output (after clip)
+  pitch_command: rad, positive = nose up
+  height_command: m, base height target
+gait_clock:
+  formula: gait_index += frequency / control_hz each control step (from 0 at start);
+    x_i = (gait_index + offset_i) mod 1; warped_i = x_i * 0.5 / duration if x_i <
+    duration else 0.5 + (x_i - duration) * 0.5 / (1 - duration); clock_i = sin(2 pi
+    warped_i), feet ordered FL, FR, RL, RR
+  frequency_hz: 3.0
+  duration: 0.5
+  offsets_FL_FR_RL_RR:
+  - 0.5
+  - 0.0
+  - 0.0
+  - 0.5
+command_ranges:
+  lin_vel_x:
+  - -1.0
+  - 1.0
+  lin_vel_y:
+  - -0.6
+  - 0.6
+  ang_vel_z:
+  - -1.0
+  - 1.0
+  body_pitch:
+  - -0.4
+  - 0.4
+  body_height:
+  - 0.21999999999999997
+  - 0.33999999999999997
+export_check:
+  max_abs_err_jit: 6.198883056640625e-06
+  max_abs_err_onnx: 3.814697265625e-06
+  num_samples_jit: 4096
+  num_samples_onnx: 512
+  max_abs_action: 8.061868667602539
+  check: max_abs_err / max(1, max_abs_action) < 1e-5
+checkpoint: /home/rml/Downloads/rl_papers/BF_Inspired_Reward_Shaping/isaaclab_bf/logs/rsl_rl/bf_go1/2026-10-19_20-09-45_trotdrbfposvel_s1/model_2499.pt

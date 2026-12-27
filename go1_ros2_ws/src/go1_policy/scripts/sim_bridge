@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# The MuJoCo stand-in needs mujoco, which ROS 2 Humble's system Python lacks: run it with the go1sim conda env
+# (Python 3.10, numpy < 2, mujoco; see the main README). Override the interpreter with GO1SIM_PYTHON.
+PY="${GO1SIM_PYTHON:-$HOME/miniconda3/envs/go1sim/bin/python}"
+if [ ! -x "$PY" ]; then
+  echo "sim_bridge: no Python at $PY (create the go1sim env, or set GO1SIM_PYTHON)" >&2
+  exit 1
+fi
+exec "$PY" -m go1_policy.sim_bridge "$@"

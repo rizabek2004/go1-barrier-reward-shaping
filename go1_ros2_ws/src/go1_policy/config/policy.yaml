@@ -1,0 +1,30 @@
+# go1_policy policy_node parameters. Launch arguments (robot.launch.py / sim.launch.py) override policy and max_*.
+go1_policy:
+  ros__parameters:
+    policy: "trotdrbfposvel_s1"   # a folder in share/go1_policy/policies: trotdrvanilla_s1, trotdrbfpos_s1, trotdrbfposvel_s1
+    policy_dir: ""                # "" = the installed policies
+    # commands at full stick (start low on hardware; the policies were trained to vx +-1.0, vy +-0.6, yaw +-1.0)
+    max_vx: 0.5
+    max_vy: 0.3
+    max_wz: 0.8
+    max_pitch: 0.3                # posture mode (hold L1), trained +-0.4 rad
+    nominal_height: 0.30          # m, the training default height command
+    height_span: 0.04             # m, posture mode, trained 0.22-0.34
+    deadband: 0.08
+    vx_sign: 1.0                  # flip a sign if the remote's axis is reversed
+    vy_sign: -1.0
+    wz_sign: -1.0
+    pitch_sign: 1.0
+    height_sign: 1.0
+    # gains: -1 = the policy's (kp 20, kd 0.5: the gains walk-these-ways' actuator net was fitted with)
+    stand_kp: -1.0
+    stand_kd: -1.0
+    damp_kd: 2.0
+    stand_up_time: 3.0
+    return_time: 1.0
+    sit_time: 2.0
+    state_timeout: 0.05           # s without fresh robot state -> damping
+    tilt_limit: 0.8               # rad roll / pitch while stiff -> damping (the bridge's own limit is 1.0)
+    max_joint_speed: 40.0         # rad/s in POLICY -> damping
+    log_dir: "~/go1_logs"
+    debug_topics: true            # /go1/policy/observation and /go1/policy/action while the policy runs

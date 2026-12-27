@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>go1_bridge</name>
+  <version>0.1.0</version>
+  <description>ROS 2 bridge to the Unitree Go1 low-level UDP interface (unitree_legged_sdk v3.8) with a safety supervisor.</description>
+  <maintainer email="125566843+rizabek2004@users.noreply.github.com">rml</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>go1_msgs</depend>
+  <build_depend>boost</build_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

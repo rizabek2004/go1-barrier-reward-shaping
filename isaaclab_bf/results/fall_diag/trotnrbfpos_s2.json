@@ -1,0 +1,56 @@
+{
+  "run": "trotnrbfpos_s2",
+  "checkpoint": "/home/rml/Downloads/rl_papers/BF_Inspired_Reward_Shaping/isaaclab_bf/logs/rsl_rl/bf_go1/2026-10-17_05-00-55_trotnrbfpos_s2/model_2499.pt",
+  "envs": 4096,
+  "tracking": {
+    "vel_err_sq": {
+      "all": 0.011629964224994183,
+      "no_fall": 0.011592097580432892,
+      "fall": 0.16669923067092896
+    },
+    "yaw_err_sq": {
+      "all": 0.004349991679191589,
+      "no_fall": 0.004347692243754864,
+      "fall": 0.013766269199550152
+    },
+    "pitch_err_sq": {
+      "all": 0.0011176244588568807,
+      "no_fall": 0.0011167844058945775,
+      "fall": 0.004557844251394272
+    },
+    "height_err_sq": {
+      "all": 0.0010308728087693453,
+      "no_fall": 0.001031025662086904,
+      "fall": 0.0004049316921737045
+    }
+  },
+  "command_layout": "vx, vy, yaw rate, pitch, height",
+  "falls": 1,
+  "fall_list": [
+    {
+      "env": 3777,
+      "t_s": 10.98,
+      "cmd_at_fall": [
+        0.996,
+        0.576,
+        -0.422,
+        -0.326,
+        0.32
+      ],
+      "cmd_mean_last_s": [
+        0.959,
+        0.552,
+        -0.495,
+        -0.322,
+        0.32
+      ],
+      "cmd_absmax_last_s": [
+        0.996,
+        0.586,
+        0.631,
+        0.326,
+        0.32
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "run": "trotnrvanilla_s3",
+  "checkpoint": "/home/rml/Downloads/rl_papers/BF_Inspired_Reward_Shaping/isaaclab_bf/logs/rsl_rl/bf_go1/2026-10-17_16-40-43_trotnrvanilla_s3/model_2499.pt",
+  "task": "BF-Go1-TrotNR-Vanilla-v0",
+  "envs": 511,
+  "episode_s": 19.98,
+  "energy_total": 3697.867431640625,
+  "by_kind": {
+    "hip": {
+      "energy": 793.2981567382812,
+      "mean_abs_tau": 5.044496536254883,
+      "mean_abs_qdot": 1.8573802709579468,
+      "mean_q": -0.053377825766801834,
+      "mean_abs_q": 0.18650060892105103,
+      "frac_within_0.01rad_of_limit": 1.2243162927916273e-07
+    },
+    "thigh": {
+      "energy": 1162.9678955078125,
+      "mean_abs_tau": 3.8921303749084473,
+      "mean_abs_qdot": 3.080659866333008,
+      "mean_q": 0.9611368179321289,
+      "mean_abs_q": 0.9611368179321289,
+      "frac_within_0.01rad_of_limit": 0.0
+    },
+    "calf": {
+      "energy": 1741.6015625,
+      "mean_abs_tau": 6.323367118835449,
+      "mean_abs_qdot": 3.914128541946411,
+      "mean_q": -1.6855107545852661,
+      "mean_abs_q": 1.6855107545852661,
+      "frac_within_0.01rad_of_limit": 0.00020813375886064023
+    }
+  }
+}
